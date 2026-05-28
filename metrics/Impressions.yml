@@ -1,0 +1,10 @@
+unique_name: Impressions
+object_type: metric
+label: Impressions
+calculation_method: sum
+dataset: FACT_AD_SPEND
+column: IMPRESSIONS
+folder: Spend Metrics
+unrelated_dimensions_handling: repeat
+format: '#,##0'
+description: Total ad impressions served.

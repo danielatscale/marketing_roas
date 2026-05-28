@@ -1,0 +1,9 @@
+unique_name: High Spend Days
+object_type: metric
+label: High Spend Day Lines
+calculation_method: sum
+dataset: FACT_AD_SPEND
+column: IS_HIGH_SPEND_DAY
+folder: Spend Metrics
+unrelated_dimensions_handling: repeat
+format: '#,##0'

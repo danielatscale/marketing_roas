@@ -1,0 +1,7 @@
+unique_name: Spend Variance vs Budget
+object_type: metric_calc
+label: Spend Variance
+expression: "CASE WHEN ISEMPTY([Measures].[Target Spend]) THEN NULL\nELSE [Measures].[Spend] - [Measures].[Target Spend] END"
+folder: Budget Metrics
+format: £#,##0
+description: Spend − Target Spend. Positive = over budget.

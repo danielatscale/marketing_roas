@@ -1,0 +1,6 @@
+unique_name: Spend YTD
+object_type: metric_calc
+label: Spend YTD
+expression: "CASE WHEN ISEMPTY([Measures].[Spend]) THEN NULL\nELSE Aggregate(PeriodsToDate([Spend Date Dimension].[Spend Date Hierarchy].[Spend Year], [Spend Date Dimension].[Spend Date Hierarchy].CurrentMember), [Measures].[Spend]) END"
+folder: Spend Metrics
+format: £#,##0

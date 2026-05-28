@@ -1,0 +1,115 @@
+unique_name: Date Dimension
+object_type: dimension
+label: Date Dimension
+type: time
+description: "Daily calendar covering 2024-05-01 to 2026-04-30 (731 days). Gregorian + ISO week paths."
+hierarchies:
+- unique_name: Date Hierarchy
+  label: Date
+  folder: Date Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: Year
+  - unique_name: Quarter
+  - unique_name: Month
+  - unique_name: Day
+- unique_name: Date Week Hierarchy
+  label: Date Week
+  folder: Date Attributes
+  filter_empty: 'yes'
+  levels:
+  - unique_name: ISO Year
+  - unique_name: ISO Week
+  - unique_name: Day
+level_attributes:
+- unique_name: Year
+  label: Year
+  dataset: DIM_DATE
+  name_column: YEAR_NUM
+  key_columns:
+  - YEAR_NUM
+  time_unit: year
+- unique_name: Quarter
+  label: Quarter
+  dataset: DIM_DATE
+  name_column: QUARTER_NAME
+  key_columns:
+  - YEAR_NUM
+  - QUARTER_NUM
+  time_unit: quarter
+- unique_name: Month
+  label: Month
+  dataset: DIM_DATE
+  name_column: YEAR_MONTH
+  key_columns:
+  - YEAR_NUM
+  - MONTH_NUM
+  time_unit: month
+  secondary_attributes:
+  - unique_name: Month Name
+    label: Month Name
+    dataset: DIM_DATE
+    name_column: MONTH_NAME
+    key_columns:
+    - YEAR_NUM
+    - MONTH_NUM
+- unique_name: Day
+  label: Day
+  dataset: DIM_DATE
+  name_column: DATE_ID
+  key_columns:
+  - DATE_ID
+  time_unit: day
+  is_unique_key: true
+  secondary_attributes:
+  - unique_name: Day Name
+    label: Day of Week Name
+    dataset: DIM_DATE
+    name_column: DAY_NAME
+    key_columns:
+    - DATE_ID
+  - unique_name: Day of Week
+    label: Day of Week
+    dataset: DIM_DATE
+    name_column: DAY_OF_WEEK
+    key_columns:
+    - DATE_ID
+  - unique_name: Season
+    label: Season
+    dataset: DIM_DATE
+    name_column: SEASON
+    key_columns:
+    - DATE_ID
+  - unique_name: Is Weekend
+    label: Is Weekend
+    dataset: DIM_DATE
+    name_column: IS_WEEKEND
+    key_columns:
+    - DATE_ID
+  - unique_name: Is Holiday
+    label: Is Holiday
+    dataset: DIM_DATE
+    name_column: IS_HOLIDAY
+    key_columns:
+    - DATE_ID
+  - unique_name: Holiday Name
+    label: Holiday Name
+    dataset: DIM_DATE
+    name_column: HOLIDAY_NAME
+    key_columns:
+    - DATE_ID
+- unique_name: ISO Year
+  label: ISO Year
+  dataset: DIM_DATE
+  name_column: ISO_YEAR
+  key_columns:
+  - ISO_YEAR
+  time_unit: year
+- unique_name: ISO Week
+  label: ISO Week
+  dataset: DIM_DATE
+  name_column: ISO_WEEK
+  key_columns:
+  - ISO_YEAR
+  - ISO_WEEK
+  time_unit: week

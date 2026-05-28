@@ -1,0 +1,10 @@
+unique_name: Spend
+object_type: metric
+label: Spend
+calculation_method: sum
+dataset: FACT_AD_SPEND
+column: SPEND
+folder: Spend Metrics
+unrelated_dimensions_handling: repeat
+format: £#,##0
+description: Total advertising spend in GBP.

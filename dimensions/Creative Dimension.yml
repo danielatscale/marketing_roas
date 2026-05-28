@@ -1,0 +1,57 @@
+unique_name: Creative Dimension
+object_type: dimension
+label: Creative
+type: standard
+hierarchies:
+- unique_name: Creative Hierarchy
+  label: Creative
+  folder: Creative Attributes
+  levels:
+  - unique_name: Creative Type
+  - unique_name: Asset Format
+  - unique_name: Creative Name
+level_attributes:
+- unique_name: Creative Type
+  label: Creative Type
+  dataset: DIM_CREATIVE
+  name_column: CREATIVE_TYPE
+  key_columns:
+  - CREATIVE_TYPE
+- unique_name: Asset Format
+  label: Asset Format
+  dataset: DIM_CREATIVE
+  name_column: ASSET_FORMAT
+  key_columns:
+  - ASSET_FORMAT
+- unique_name: Creative Name
+  label: Creative Name
+  is_unique_key: true
+  dataset: DIM_CREATIVE
+  name_column: CREATIVE_NAME
+  key_columns:
+  - CREATIVE_ID
+  secondary_attributes:
+  - unique_name: Creative Launch
+    label: Creative Launch Date
+    dataset: DIM_CREATIVE
+    name_column: LAUNCH_DATE
+    key_columns:
+    - CREATIVE_ID
+  - unique_name: Creative Retired
+    label: Creative Retired Date
+    dataset: DIM_CREATIVE
+    name_column: RETIRED_DATE
+    key_columns:
+    - CREATIVE_ID
+relationships:
+- unique_name: CreativeDimension_CampaignDimension
+  from:
+    hierarchy: Creative Hierarchy
+    level: Creative Name
+    dataset: DIM_CREATIVE
+    join_columns:
+    - CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign Name
+  type: embedded

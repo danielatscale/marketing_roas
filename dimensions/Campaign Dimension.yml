@@ -1,0 +1,68 @@
+unique_name: Campaign Dimension
+object_type: dimension
+label: Campaign
+type: standard
+hierarchies:
+- unique_name: Campaign Hierarchy
+  label: Campaign
+  folder: Campaign Attributes
+  levels:
+  - unique_name: Campaign Type
+  - unique_name: Product Focus
+  - unique_name: Campaign Name
+level_attributes:
+- unique_name: Campaign Type
+  label: Campaign Type
+  dataset: DIM_CAMPAIGN
+  name_column: CAMPAIGN_TYPE
+  key_columns:
+  - CAMPAIGN_TYPE
+- unique_name: Product Focus
+  label: Product Focus
+  dataset: DIM_CAMPAIGN
+  name_column: PRODUCT_FOCUS
+  key_columns:
+  - PRODUCT_FOCUS
+- unique_name: Campaign Name
+  label: Campaign Name
+  is_unique_key: true
+  dataset: DIM_CAMPAIGN
+  name_column: CAMPAIGN_NAME
+  key_columns:
+  - CAMPAIGN_ID
+  secondary_attributes:
+  - unique_name: Campaign Start
+    label: Campaign Start Date
+    dataset: DIM_CAMPAIGN
+    name_column: START_DATE
+    key_columns:
+    - CAMPAIGN_ID
+  - unique_name: Campaign End
+    label: Campaign End Date
+    dataset: DIM_CAMPAIGN
+    name_column: END_DATE
+    key_columns:
+    - CAMPAIGN_ID
+relationships:
+- unique_name: CampaignDimension_ChannelDimension
+  from:
+    hierarchy: Campaign Hierarchy
+    level: Campaign Name
+    dataset: DIM_CAMPAIGN
+    join_columns:
+    - CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+  type: embedded
+- unique_name: CampaignDimension_GeographyDimension
+  from:
+    hierarchy: Campaign Hierarchy
+    level: Campaign Name
+    dataset: DIM_CAMPAIGN
+    join_columns:
+    - TARGET_GEO_ID
+  to:
+    dimension: Geography Dimension
+    level: Country
+  type: embedded

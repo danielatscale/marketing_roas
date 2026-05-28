@@ -1,0 +1,33 @@
+unique_name: FACT_AD_SPEND
+object_type: dataset
+label: FACT_AD_SPEND
+connection_id: marketing_warehouse
+table: FACT_AD_SPEND
+columns:
+- name: SPEND_ID
+  data_type: long
+- name: DATE_ID
+  data_type: date
+- name: CAMPAIGN_ID
+  data_type: long
+- name: CREATIVE_ID
+  data_type: long
+- name: KEYWORD_ID
+  data_type: long
+- name: GEO_ID
+  data_type: long
+- name: IMPRESSIONS
+  data_type: long
+- name: CLICKS
+  data_type: long
+- name: SPEND
+  data_type: decimal
+- name: IS_HIGH_SPEND_DAY
+  data_type: long
+  sql: CASE WHEN SPEND > 5000 THEN 1 ELSE 0 END
+- name: SPEND_HIGH_DAY
+  data_type: decimal
+  sql: CASE WHEN SPEND > 5000 THEN SPEND ELSE 0 END
+- name: SPEND_LOW_DAY
+  data_type: decimal
+  sql: CASE WHEN SPEND <= 5000 THEN SPEND ELSE 0 END

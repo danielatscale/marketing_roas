@@ -1,0 +1,45 @@
+unique_name: Geography Dimension
+object_type: dimension
+label: Geography
+type: standard
+hierarchies:
+- unique_name: Geography Hierarchy
+  label: Geography
+  folder: Geography Attributes
+  levels:
+  - unique_name: Region
+  - unique_name: Country
+level_attributes:
+- unique_name: Region
+  label: Region
+  dataset: DIM_GEO
+  name_column: REGION_NAME
+  key_columns:
+  - REGION_CODE
+  secondary_attributes:
+  - unique_name: Region Code
+    label: Region Code
+    dataset: DIM_GEO
+    name_column: REGION_CODE
+    key_columns:
+    - REGION_CODE
+- unique_name: Country
+  label: Country
+  is_unique_key: true
+  dataset: DIM_GEO
+  name_column: COUNTRY_NAME
+  key_columns:
+  - GEO_ID
+  secondary_attributes:
+  - unique_name: Country Code
+    label: Country Code
+    dataset: DIM_GEO
+    name_column: COUNTRY_CODE
+    key_columns:
+    - GEO_ID
+  - unique_name: Currency Code
+    label: Currency Code
+    dataset: DIM_GEO
+    name_column: CURRENCY_CODE
+    key_columns:
+    - GEO_ID

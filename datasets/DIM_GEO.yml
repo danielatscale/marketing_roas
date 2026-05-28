@@ -1,0 +1,18 @@
+unique_name: DIM_GEO
+object_type: dataset
+label: DIM_GEO
+connection_id: marketing_warehouse
+table: DIM_GEO
+columns:
+- name: GEO_ID
+  data_type: long
+- name: COUNTRY_CODE
+  data_type: string
+- name: COUNTRY_NAME
+  data_type: string
+- name: REGION_CODE
+  data_type: string
+- name: REGION_NAME
+  data_type: string
+- name: CURRENCY_CODE
+  data_type: string

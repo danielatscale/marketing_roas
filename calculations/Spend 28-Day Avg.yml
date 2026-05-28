@@ -1,0 +1,6 @@
+unique_name: Spend 28-Day Avg
+object_type: metric_calc
+label: Spend 28-Day Moving Avg
+expression: "CASE WHEN ISEMPTY([Measures].[Spend]) THEN NULL\nELSE Avg([Spend Date Dimension].[Spend Date Hierarchy].CurrentMember.Lag(27):[Spend Date Dimension].[Spend Date Hierarchy].CurrentMember, [Measures].[Spend]) END"
+folder: Spend Metrics
+format: £#,##0

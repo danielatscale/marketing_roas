@@ -1,0 +1,7 @@
+unique_name: marketing_roas_nlq_catalog
+object_type: catalog
+label: Marketing ROAS NLQ
+description: "Heathfield Marketing ROAS catalog — UK D2C outdoor apparel brand. 24 months of multi-channel marketing analytics (Google, Meta, CTV, TikTok, Pinterest) across UK + 5 EU markets, designed to anchor an AtScale conversational-BI demo."
+version: 1.6
+aggressive_agg_promotion: false
+build_speculative_aggs: false

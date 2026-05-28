@@ -1,0 +1,10 @@
+unique_name: Touchpoint Count
+object_type: metric
+label: Touchpoints
+calculation_method: count non-null
+dataset: FACT_TOUCHPOINT
+column: TOUCHPOINT_ID
+folder: Touchpoint Metrics
+unrelated_dimensions_handling: repeat
+format: '#,##0'
+description: Ad exposures recorded on the converters-only touchpoint stream.

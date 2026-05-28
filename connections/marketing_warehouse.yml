@@ -1,0 +1,6 @@
+unique_name: marketing_warehouse
+object_type: connection
+label: Marketing Warehouse
+as_connection: Snowflake
+database: MARKETING
+schema: PUBLIC

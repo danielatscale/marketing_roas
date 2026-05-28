@@ -1,0 +1,18 @@
+unique_name: DIM_CUSTOMER
+object_type: dataset
+label: DIM_CUSTOMER
+connection_id: marketing_warehouse
+table: DIM_CUSTOMER
+columns:
+- name: CUSTOMER_ID
+  data_type: long
+- name: CUSTOMER_KEY
+  data_type: string
+- name: COUNTRY_ID
+  data_type: long
+- name: ACQUISITION_DATE
+  data_type: date
+- name: ACQUISITION_CHANNEL_ID
+  data_type: long
+- name: ACQUISITION_CAMPAIGN_ID
+  data_type: long

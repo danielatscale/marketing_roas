@@ -1,0 +1,9 @@
+unique_name: Conversion Count
+object_type: metric
+label: Conversions
+calculation_method: count non-null
+dataset: FACT_CONVERSION
+column: CONVERSION_ID
+folder: Conversion Metrics
+unrelated_dimensions_handling: repeat
+format: '#,##0'

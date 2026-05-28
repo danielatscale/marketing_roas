@@ -1,0 +1,10 @@
+unique_name: Clicks
+object_type: metric
+label: Clicks
+calculation_method: sum
+dataset: FACT_AD_SPEND
+column: CLICKS
+folder: Spend Metrics
+unrelated_dimensions_handling: repeat
+format: '#,##0'
+description: Total clicks on ads.

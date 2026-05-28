@@ -1,0 +1,6 @@
+unique_name: Revenue 7-Day Avg
+object_type: metric_calc
+label: Revenue 7-Day Moving Avg
+expression: "CASE WHEN ISEMPTY([Measures].[Revenue]) THEN NULL\nELSE Avg([Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember.Lag(6):[Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember, [Measures].[Revenue]) END"
+folder: Conversion Metrics
+format: £#,##0.00

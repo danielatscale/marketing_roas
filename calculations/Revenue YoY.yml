@@ -1,0 +1,7 @@
+unique_name: Revenue YoY
+object_type: metric_calc
+label: Revenue Prior Year
+expression: "CASE WHEN ISEMPTY([Measures].[Revenue]) THEN NULL\nELSE (ParallelPeriod([Conversion Date Dimension].[Conversion Date Hierarchy].[Conversion Year], 1, [Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember), [Measures].[Revenue]) END"
+folder: Conversion Metrics
+format: £#,##0.00
+description: Revenue from same period one year ago, aligned on Conversion Date (Rule 4).

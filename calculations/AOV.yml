@@ -1,0 +1,7 @@
+unique_name: AOV
+object_type: metric_calc
+label: AOV
+expression: "CASE WHEN ISEMPTY([Measures].[Conversion Count]) OR [Measures].[Conversion Count] = 0 THEN NULL\nELSE [Measures].[Revenue] / [Measures].[Conversion Count] END"
+folder: Performance Metrics
+format: £#,##0.00
+description: Average Order Value = Revenue / Conversions.

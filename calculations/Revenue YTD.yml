@@ -1,0 +1,6 @@
+unique_name: Revenue YTD
+object_type: metric_calc
+label: Revenue YTD
+expression: "CASE WHEN ISEMPTY([Measures].[Revenue]) THEN NULL\nELSE Aggregate(PeriodsToDate([Conversion Date Dimension].[Conversion Date Hierarchy].[Conversion Year], [Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember), [Measures].[Revenue]) END"
+folder: Conversion Metrics
+format: £#,##0.00

@@ -1,0 +1,7 @@
+unique_name: CPM
+object_type: metric_calc
+label: CPM
+expression: "CASE WHEN ISEMPTY([Measures].[Impressions]) OR [Measures].[Impressions] = 0 THEN NULL\nELSE ([Measures].[Spend] / [Measures].[Impressions]) * 1000 END"
+folder: Performance Metrics
+format: £#,##0.00
+description: Cost per Mille = (Spend / Impressions) × 1000.

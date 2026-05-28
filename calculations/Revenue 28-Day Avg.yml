@@ -1,0 +1,6 @@
+unique_name: Revenue 28-Day Avg
+object_type: metric_calc
+label: Revenue 28-Day Moving Avg
+expression: "CASE WHEN ISEMPTY([Measures].[Revenue]) THEN NULL\nELSE Avg([Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember.Lag(27):[Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember, [Measures].[Revenue]) END"
+folder: Conversion Metrics
+format: £#,##0.00

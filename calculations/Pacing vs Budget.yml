@@ -1,0 +1,7 @@
+unique_name: Pacing vs Budget
+object_type: metric_calc
+label: Pacing vs Budget
+expression: "CASE WHEN ISEMPTY([Measures].[Target Spend]) OR [Measures].[Target Spend] = 0 THEN NULL\nELSE [Measures].[Spend] / [Measures].[Target Spend] END"
+folder: Budget Metrics
+format: percent
+description: Actual spend as % of target budget.

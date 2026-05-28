@@ -1,0 +1,62 @@
+unique_name: Customer Dimension
+object_type: dimension
+label: Customer
+type: standard
+description: Customers tracked across acquisition and lifetime engagement.
+hierarchies:
+- unique_name: Customer Hierarchy
+  label: Customer
+  folder: Customer Attributes
+  levels:
+  - unique_name: Customer
+level_attributes:
+- unique_name: Customer
+  label: Customer
+  is_unique_key: true
+  dataset: DIM_CUSTOMER
+  name_column: CUSTOMER_KEY
+  key_columns:
+  - CUSTOMER_ID
+  secondary_attributes:
+  - unique_name: Acquisition Date
+    label: Acquisition Date
+    dataset: DIM_CUSTOMER
+    name_column: ACQUISITION_DATE
+    key_columns:
+    - CUSTOMER_ID
+relationships:
+- unique_name: CustomerDimension_GeographyDimension
+  from:
+    hierarchy: Customer Hierarchy
+    level: Customer
+    dataset: DIM_CUSTOMER
+    join_columns:
+    - COUNTRY_ID
+  to:
+    dimension: Geography Dimension
+    level: Country
+  type: embedded
+- unique_name: CustomerDimension_ChannelDimension_Acq
+  from:
+    hierarchy: Customer Hierarchy
+    level: Customer
+    dataset: DIM_CUSTOMER
+    join_columns:
+    - ACQUISITION_CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+  type: embedded
+  role_play: Acquisition {0}
+- unique_name: CustomerDimension_CampaignDimension_Acq
+  from:
+    hierarchy: Customer Hierarchy
+    level: Customer
+    dataset: DIM_CUSTOMER
+    join_columns:
+    - ACQUISITION_CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign Name
+  type: embedded
+  role_play: Acquisition {0}

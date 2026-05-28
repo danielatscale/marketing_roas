@@ -1,0 +1,6 @@
+unique_name: Spend Prior Period
+object_type: metric_calc
+label: Spend Prior Period
+expression: "CASE WHEN ISEMPTY([Measures].[Spend]) THEN NULL\nELSE ([Spend Date Dimension].[Spend Date Hierarchy].CurrentMember.PrevMember, [Measures].[Spend]) END"
+folder: Spend Metrics
+format: £#,##0

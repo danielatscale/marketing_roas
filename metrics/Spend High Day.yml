@@ -1,0 +1,10 @@
+unique_name: Spend High Day
+object_type: metric
+label: Spend on >£5K Days
+calculation_method: sum
+dataset: FACT_AD_SPEND
+column: SPEND_HIGH_DAY
+folder: Spend Metrics
+unrelated_dimensions_handling: repeat
+format: £#,##0
+description: "Spend on days where a single (campaign × geo × creative) line item exceeded £5K — Marginal-ROAS support."

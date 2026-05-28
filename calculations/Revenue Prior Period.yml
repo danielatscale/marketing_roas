@@ -1,0 +1,6 @@
+unique_name: Revenue Prior Period
+object_type: metric_calc
+label: Revenue Prior Period
+expression: "CASE WHEN ISEMPTY([Measures].[Revenue]) THEN NULL\nELSE ([Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember.PrevMember, [Measures].[Revenue]) END"
+folder: Conversion Metrics
+format: £#,##0.00

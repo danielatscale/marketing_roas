@@ -1,0 +1,6 @@
+unique_name: Conversion Count Prior Period
+object_type: metric_calc
+label: Conversions Prior Period
+expression: "CASE WHEN ISEMPTY([Measures].[Conversion Count]) THEN NULL\nELSE ([Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember.PrevMember, [Measures].[Conversion Count]) END"
+folder: Conversion Metrics
+format: '#,##0'

@@ -1,0 +1,7 @@
+unique_name: CVR
+object_type: metric_calc
+label: CVR
+expression: "CASE WHEN ISEMPTY([Measures].[Clicks]) OR [Measures].[Clicks] = 0 THEN NULL\nELSE [Measures].[Conversion Count] / [Measures].[Clicks] END"
+folder: Performance Metrics
+format: percent
+description: Conversion rate = Conversions / Clicks.

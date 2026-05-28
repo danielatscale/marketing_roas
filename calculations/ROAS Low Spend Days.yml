@@ -1,0 +1,6 @@
+unique_name: ROAS Low Spend Days
+object_type: metric_calc
+label: ROAS on ≤£5K Days
+expression: "CASE WHEN ISEMPTY([Measures].[Spend Low Day]) OR [Measures].[Spend Low Day] = 0 THEN NULL\nELSE [Measures].[Revenue] / [Measures].[Spend Low Day] END"
+folder: Performance Metrics
+format: '#,##0.00"x"'

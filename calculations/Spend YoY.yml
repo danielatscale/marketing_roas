@@ -1,0 +1,7 @@
+unique_name: Spend YoY
+object_type: metric_calc
+label: Spend Prior Year
+expression: "CASE WHEN ISEMPTY([Measures].[Spend]) THEN NULL\nELSE (ParallelPeriod([Spend Date Dimension].[Spend Date Hierarchy].[Spend Year], 1, [Spend Date Dimension].[Spend Date Hierarchy].CurrentMember), [Measures].[Spend]) END"
+folder: Spend Metrics
+format: £#,##0
+description: Spend from same period one year ago, aligned on Spend Date (Rule 4).

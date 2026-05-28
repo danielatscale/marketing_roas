@@ -1,0 +1,6 @@
+unique_name: Revenue YoY % Change
+object_type: metric_calc
+label: Revenue YoY % Change
+expression: "CASE WHEN ISEMPTY([Measures].[Revenue YoY]) OR [Measures].[Revenue YoY] = 0 THEN NULL\nELSE ([Measures].[Revenue] - [Measures].[Revenue YoY]) / [Measures].[Revenue YoY] END"
+folder: Conversion Metrics
+format: percent

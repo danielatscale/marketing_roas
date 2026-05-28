@@ -1,0 +1,50 @@
+unique_name: Keyword Dimension
+object_type: dimension
+label: Keyword
+type: standard
+hierarchies:
+- unique_name: Keyword Hierarchy
+  label: Keyword
+  folder: Keyword Attributes
+  levels:
+  - unique_name: Ad Group
+  - unique_name: Keyword
+level_attributes:
+- unique_name: Ad Group
+  label: Ad Group
+  dataset: DIM_KEYWORD
+  name_column: AD_GROUP_NAME
+  key_columns:
+  - AD_GROUP_NAME
+- unique_name: Keyword
+  label: Keyword
+  is_unique_key: true
+  dataset: DIM_KEYWORD
+  name_column: KEYWORD_TEXT
+  key_columns:
+  - KEYWORD_ID
+  secondary_attributes:
+  - unique_name: Match Type
+    label: Match Type
+    dataset: DIM_KEYWORD
+    name_column: MATCH_TYPE
+    key_columns:
+    - KEYWORD_ID
+  - unique_name: Is Branded
+    label: Is Branded
+    dataset: DIM_KEYWORD
+    name_column: IS_BRANDED
+    key_columns:
+    - KEYWORD_ID
+relationships:
+- unique_name: KeywordDimension_ChannelDimension
+  from:
+    hierarchy: Keyword Hierarchy
+    level: Keyword
+    dataset: DIM_KEYWORD
+    join_columns:
+    - CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+  type: embedded

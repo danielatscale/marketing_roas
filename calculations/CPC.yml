@@ -1,0 +1,7 @@
+unique_name: CPC
+object_type: metric_calc
+label: CPC
+expression: "CASE WHEN ISEMPTY([Measures].[Clicks]) OR [Measures].[Clicks] = 0 THEN NULL\nELSE [Measures].[Spend] / [Measures].[Clicks] END"
+folder: Performance Metrics
+format: £#,##0.00
+description: Cost per Click = Spend / Clicks.

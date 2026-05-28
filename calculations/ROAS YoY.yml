@@ -1,0 +1,7 @@
+unique_name: ROAS YoY
+object_type: metric_calc
+label: ROAS Prior Year
+expression: "CASE WHEN ISEMPTY([Measures].[Revenue]) OR ISEMPTY([Measures].[Spend]) THEN NULL ELSE\n(ParallelPeriod([Spend Date Dimension].[Spend Date Hierarchy].[Spend Year], 1, [Spend Date Dimension].[Spend Date Hierarchy].CurrentMember), [Measures].[ROAS]) END"
+folder: Performance Metrics
+format: '#,##0.00"x"'
+description: ROAS from same period one year ago, aligned on Spend Date axis.

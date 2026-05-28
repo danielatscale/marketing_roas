@@ -1,0 +1,264 @@
+unique_name: marketing_roas_nlq
+object_type: model
+label: Marketing ROAS NLQ
+description: "Heathfield Marketing ROAS — multi-channel UK D2C apparel marketing analytics. 4 facts (ad spend, conversion, touchpoint, budget), 7 dimensions, role-played dates per fact, embedded relationships for inter-dim drill paths (Campaign→Channel, Creative→Campaign, etc.)."
+visible: true
+relationships:
+- unique_name: factadspend_DateDimension_Spend
+  from:
+    dataset: FACT_AD_SPEND
+    join_columns:
+    - DATE_ID
+  to:
+    dimension: Date Dimension
+    level: Day
+  role_play: Spend {0}
+- unique_name: factadspend_CampaignDimension
+  from:
+    dataset: FACT_AD_SPEND
+    join_columns:
+    - CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign Name
+- unique_name: factadspend_CreativeDimension
+  from:
+    dataset: FACT_AD_SPEND
+    join_columns:
+    - CREATIVE_ID
+  to:
+    dimension: Creative Dimension
+    level: Creative Name
+- unique_name: factadspend_KeywordDimension
+  from:
+    dataset: FACT_AD_SPEND
+    join_columns:
+    - KEYWORD_ID
+  to:
+    dimension: Keyword Dimension
+    level: Keyword
+- unique_name: factadspend_GeographyDimension
+  from:
+    dataset: FACT_AD_SPEND
+    join_columns:
+    - GEO_ID
+  to:
+    dimension: Geography Dimension
+    level: Country
+- unique_name: factconversion_DateDimension_Conv
+  from:
+    dataset: FACT_CONVERSION
+    join_columns:
+    - CONVERSION_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+  role_play: Conversion {0}
+- unique_name: factconversion_CustomerDimension
+  from:
+    dataset: FACT_CONVERSION
+    join_columns:
+    - CUSTOMER_ID
+  to:
+    dimension: Customer Dimension
+    level: Customer
+- unique_name: factconversion_ChannelDimension_LT
+  from:
+    dataset: FACT_CONVERSION
+    join_columns:
+    - LAST_TOUCH_CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+  role_play: Last Touch {0}
+- unique_name: factconversion_CampaignDimension_LT
+  from:
+    dataset: FACT_CONVERSION
+    join_columns:
+    - LAST_TOUCH_CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign Name
+  role_play: Last Touch {0}
+- unique_name: factconversion_CreativeDimension_LT
+  from:
+    dataset: FACT_CONVERSION
+    join_columns:
+    - LAST_TOUCH_CREATIVE_ID
+  to:
+    dimension: Creative Dimension
+    level: Creative Name
+  role_play: Last Touch {0}
+- unique_name: factconversion_GeographyDimension
+  from:
+    dataset: FACT_CONVERSION
+    join_columns:
+    - GEO_ID
+  to:
+    dimension: Geography Dimension
+    level: Country
+- unique_name: facttouchpoint_DateDimension_TP
+  from:
+    dataset: FACT_TOUCHPOINT
+    join_columns:
+    - TOUCHPOINT_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+  role_play: Touchpoint {0}
+- unique_name: facttouchpoint_CustomerDimension
+  from:
+    dataset: FACT_TOUCHPOINT
+    join_columns:
+    - CUSTOMER_ID
+  to:
+    dimension: Customer Dimension
+    level: Customer
+- unique_name: facttouchpoint_ChannelDimension
+  from:
+    dataset: FACT_TOUCHPOINT
+    join_columns:
+    - CHANNEL_ID
+  to:
+    dimension: Channel Dimension
+    level: Channel
+- unique_name: facttouchpoint_CampaignDimension
+  from:
+    dataset: FACT_TOUCHPOINT
+    join_columns:
+    - CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign Name
+- unique_name: facttouchpoint_CreativeDimension
+  from:
+    dataset: FACT_TOUCHPOINT
+    join_columns:
+    - CREATIVE_ID
+  to:
+    dimension: Creative Dimension
+    level: Creative Name
+- unique_name: facttouchpoint_KeywordDimension
+  from:
+    dataset: FACT_TOUCHPOINT
+    join_columns:
+    - KEYWORD_ID
+  to:
+    dimension: Keyword Dimension
+    level: Keyword
+- unique_name: facttouchpoint_GeographyDimension
+  from:
+    dataset: FACT_TOUCHPOINT
+    join_columns:
+    - GEO_ID
+  to:
+    dimension: Geography Dimension
+    level: Country
+- unique_name: factbudget_DateDimension_BudgetMonth
+  from:
+    dataset: FACT_BUDGET
+    join_columns:
+    - MONTH_START_DATE
+  to:
+    dimension: Date Dimension
+    level: Day
+  role_play: Budget Month {0}
+- unique_name: factbudget_CampaignDimension
+  from:
+    dataset: FACT_BUDGET
+    join_columns:
+    - CAMPAIGN_ID
+  to:
+    dimension: Campaign Dimension
+    level: Campaign Name
+- unique_name: factbudget_GeographyDimension
+  from:
+    dataset: FACT_BUDGET
+    join_columns:
+    - GEO_ID
+  to:
+    dimension: Geography Dimension
+    level: Country
+metrics:
+- unique_name: Impressions
+  folder: Spend Metrics
+- unique_name: Clicks
+  folder: Spend Metrics
+- unique_name: Spend
+  folder: Spend Metrics
+- unique_name: Spend High Day
+  folder: Spend Metrics
+- unique_name: Spend Low Day
+  folder: Spend Metrics
+- unique_name: High Spend Days
+  folder: Spend Metrics
+- unique_name: Revenue
+  folder: Conversion Metrics
+- unique_name: Conversion Count
+  folder: Conversion Metrics
+- unique_name: Customer Count
+  folder: Conversion Metrics
+- unique_name: Touchpoint Count
+  folder: Touchpoint Metrics
+- unique_name: Target Spend
+  folder: Budget Metrics
+- unique_name: ROAS
+  folder: Performance Metrics
+- unique_name: CTR
+  folder: Performance Metrics
+- unique_name: CVR
+  folder: Performance Metrics
+- unique_name: CPM
+  folder: Performance Metrics
+- unique_name: CPC
+  folder: Performance Metrics
+- unique_name: CPA
+  folder: Performance Metrics
+- unique_name: AOV
+  folder: Performance Metrics
+- unique_name: CAC
+  folder: Performance Metrics
+- unique_name: ROAS High Spend Days
+  folder: Performance Metrics
+- unique_name: ROAS Low Spend Days
+  folder: Performance Metrics
+- unique_name: Marginal ROAS Delta
+  folder: Performance Metrics
+- unique_name: Pacing vs Budget
+  folder: Budget Metrics
+- unique_name: Spend Variance vs Budget
+  folder: Budget Metrics
+- unique_name: Spend Prior Period
+  folder: Spend Metrics
+- unique_name: Spend YoY
+  folder: Spend Metrics
+- unique_name: Spend YoY % Change
+  folder: Spend Metrics
+- unique_name: Spend YTD
+  folder: Spend Metrics
+- unique_name: Spend 7-Day Avg
+  folder: Spend Metrics
+- unique_name: Spend 28-Day Avg
+  folder: Spend Metrics
+- unique_name: Revenue Prior Period
+  folder: Conversion Metrics
+- unique_name: Revenue YoY
+  folder: Conversion Metrics
+- unique_name: Revenue YoY % Change
+  folder: Conversion Metrics
+- unique_name: Revenue YTD
+  folder: Conversion Metrics
+- unique_name: Revenue 7-Day Avg
+  folder: Conversion Metrics
+- unique_name: Revenue 28-Day Avg
+  folder: Conversion Metrics
+- unique_name: Conversion Count Prior Period
+  folder: Conversion Metrics
+- unique_name: Conversion Count YoY
+  folder: Conversion Metrics
+- unique_name: ROAS YoY
+  folder: Performance Metrics
+- unique_name: ROAS Prior Period
+  folder: Performance Metrics
+- unique_name: ROAS 7-Day Avg
+  folder: Performance Metrics

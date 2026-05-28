@@ -1,0 +1,7 @@
+unique_name: CTR
+object_type: metric_calc
+label: CTR
+expression: "CASE WHEN ISEMPTY([Measures].[Impressions]) OR [Measures].[Impressions] = 0 THEN NULL\nELSE [Measures].[Clicks] / [Measures].[Impressions] END"
+folder: Performance Metrics
+format: percent
+description: Click-through rate = Clicks / Impressions.

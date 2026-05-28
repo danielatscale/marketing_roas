@@ -1,0 +1,7 @@
+unique_name: ROAS 7-Day Avg
+object_type: metric_calc
+label: ROAS 7-Day Moving Avg
+expression: "CASE WHEN ISEMPTY([Measures].[ROAS]) THEN NULL\nELSE Avg([Spend Date Dimension].[Spend Date Hierarchy].CurrentMember.Lag(6):[Spend Date Dimension].[Spend Date Hierarchy].CurrentMember, [Measures].[ROAS]) END"
+folder: Performance Metrics
+format: '#,##0.00"x"'
+description: 7-day moving average of ROAS along the Spend Date axis.

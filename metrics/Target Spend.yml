@@ -1,0 +1,10 @@
+unique_name: Target Spend
+object_type: metric
+label: Target Spend (Budget)
+calculation_method: sum
+dataset: FACT_BUDGET
+column: TARGET_SPEND
+folder: Budget Metrics
+unrelated_dimensions_handling: repeat
+format: £#,##0
+description: Monthly target spend per (campaign × geo).

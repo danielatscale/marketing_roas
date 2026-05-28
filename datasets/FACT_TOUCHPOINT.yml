@@ -1,0 +1,26 @@
+unique_name: FACT_TOUCHPOINT
+object_type: dataset
+label: FACT_TOUCHPOINT
+connection_id: marketing_warehouse
+table: FACT_TOUCHPOINT
+columns:
+- name: TOUCHPOINT_ID
+  data_type: long
+- name: CUSTOMER_ID
+  data_type: long
+- name: TOUCHPOINT_TIMESTAMP
+  data_type: datetime
+- name: TOUCHPOINT_DATE
+  data_type: date
+- name: CHANNEL_ID
+  data_type: long
+- name: CAMPAIGN_ID
+  data_type: long
+- name: CREATIVE_ID
+  data_type: long
+- name: KEYWORD_ID
+  data_type: long
+- name: GEO_ID
+  data_type: long
+- name: TOUCHPOINT_TYPE
+  data_type: string

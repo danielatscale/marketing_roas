@@ -1,0 +1,32 @@
+unique_name: Channel Dimension
+object_type: dimension
+label: Channel
+type: standard
+hierarchies:
+- unique_name: Channel Hierarchy
+  label: Channel
+  folder: Channel Attributes
+  levels:
+  - unique_name: Channel Family
+  - unique_name: Channel Type
+  - unique_name: Channel
+level_attributes:
+- unique_name: Channel Family
+  label: Channel Family
+  dataset: DIM_CHANNEL
+  name_column: CHANNEL_FAMILY
+  key_columns:
+  - CHANNEL_FAMILY
+- unique_name: Channel Type
+  label: Channel Type
+  dataset: DIM_CHANNEL
+  name_column: CHANNEL_TYPE
+  key_columns:
+  - CHANNEL_TYPE
+- unique_name: Channel
+  label: Channel
+  is_unique_key: true
+  dataset: DIM_CHANNEL
+  name_column: CHANNEL_NAME
+  key_columns:
+  - CHANNEL_ID

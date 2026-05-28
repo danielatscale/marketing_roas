@@ -1,0 +1,6 @@
+unique_name: Conversion Count YoY
+object_type: metric_calc
+label: Conversions Prior Year
+expression: "CASE WHEN ISEMPTY([Measures].[Conversion Count]) THEN NULL\nELSE (ParallelPeriod([Conversion Date Dimension].[Conversion Date Hierarchy].[Conversion Year], 1, [Conversion Date Dimension].[Conversion Date Hierarchy].CurrentMember), [Measures].[Conversion Count]) END"
+folder: Conversion Metrics
+format: '#,##0'

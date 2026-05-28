@@ -1,0 +1,18 @@
+unique_name: DIM_KEYWORD
+object_type: dataset
+label: DIM_KEYWORD
+connection_id: marketing_warehouse
+table: DIM_KEYWORD
+columns:
+- name: KEYWORD_ID
+  data_type: long
+- name: CHANNEL_ID
+  data_type: long
+- name: KEYWORD_TEXT
+  data_type: string
+- name: MATCH_TYPE
+  data_type: string
+- name: AD_GROUP_NAME
+  data_type: string
+- name: IS_BRANDED
+  data_type: boolean

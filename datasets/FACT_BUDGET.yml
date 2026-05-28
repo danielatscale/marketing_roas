@@ -1,0 +1,16 @@
+unique_name: FACT_BUDGET
+object_type: dataset
+label: FACT_BUDGET
+connection_id: marketing_warehouse
+table: FACT_BUDGET
+columns:
+- name: BUDGET_ID
+  data_type: long
+- name: MONTH_START_DATE
+  data_type: date
+- name: CAMPAIGN_ID
+  data_type: long
+- name: GEO_ID
+  data_type: long
+- name: TARGET_SPEND
+  data_type: decimal

@@ -1,0 +1,7 @@
+unique_name: Marginal ROAS Delta
+object_type: metric_calc
+label: Marginal ROAS Delta
+expression: '[Measures].[ROAS High Spend Days] - [Measures].[ROAS Low Spend Days]'
+folder: Performance Metrics
+format: '#,##0.00"x"'
+description: "ROAS difference between high-spend and low-spend days. Negative ⇒ diminishing returns at scale."

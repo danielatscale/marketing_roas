@@ -1,0 +1,10 @@
+unique_name: Customer Count
+object_type: metric
+label: Customers
+calculation_method: count distinct
+dataset: FACT_CONVERSION
+column: CUSTOMER_ID
+folder: Conversion Metrics
+unrelated_dimensions_handling: repeat
+format: '#,##0'
+description: Distinct customers with at least one conversion in scope.

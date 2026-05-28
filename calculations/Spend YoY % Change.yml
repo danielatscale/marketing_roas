@@ -1,0 +1,6 @@
+unique_name: Spend YoY % Change
+object_type: metric_calc
+label: Spend YoY % Change
+expression: "CASE WHEN ISEMPTY([Measures].[Spend YoY]) OR [Measures].[Spend YoY] = 0 THEN NULL\nELSE ([Measures].[Spend] - [Measures].[Spend YoY]) / [Measures].[Spend YoY] END"
+folder: Spend Metrics
+format: percent

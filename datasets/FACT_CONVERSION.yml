@@ -1,0 +1,24 @@
+unique_name: FACT_CONVERSION
+object_type: dataset
+label: FACT_CONVERSION
+connection_id: marketing_warehouse
+table: FACT_CONVERSION
+columns:
+- name: CONVERSION_ID
+  data_type: long
+- name: CUSTOMER_ID
+  data_type: long
+- name: CONVERSION_DATE
+  data_type: date
+- name: CONVERSION_TIMESTAMP
+  data_type: datetime
+- name: LAST_TOUCH_CHANNEL_ID
+  data_type: long
+- name: LAST_TOUCH_CAMPAIGN_ID
+  data_type: long
+- name: LAST_TOUCH_CREATIVE_ID
+  data_type: long
+- name: GEO_ID
+  data_type: long
+- name: REVENUE
+  data_type: decimal

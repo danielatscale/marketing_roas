@@ -1,0 +1,22 @@
+unique_name: DIM_CAMPAIGN
+object_type: dataset
+label: DIM_CAMPAIGN
+connection_id: marketing_warehouse
+table: DIM_CAMPAIGN
+columns:
+- name: CAMPAIGN_ID
+  data_type: long
+- name: CAMPAIGN_NAME
+  data_type: string
+- name: CHANNEL_ID
+  data_type: long
+- name: CAMPAIGN_TYPE
+  data_type: string
+- name: START_DATE
+  data_type: date
+- name: END_DATE
+  data_type: date
+- name: TARGET_GEO_ID
+  data_type: long
+- name: PRODUCT_FOCUS
+  data_type: string

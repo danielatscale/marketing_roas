@@ -1,0 +1,10 @@
+unique_name: Revenue
+object_type: metric
+label: Revenue
+calculation_method: sum
+dataset: FACT_CONVERSION
+column: REVENUE
+folder: Conversion Metrics
+unrelated_dimensions_handling: repeat
+format: £#,##0.00
+description: Total gross order revenue in GBP, last-touch attributed.

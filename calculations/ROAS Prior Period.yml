@@ -1,0 +1,6 @@
+unique_name: ROAS Prior Period
+object_type: metric_calc
+label: ROAS Prior Period
+expression: "CASE WHEN ISEMPTY([Measures].[ROAS]) THEN NULL ELSE\n([Spend Date Dimension].[Spend Date Hierarchy].CurrentMember.PrevMember, [Measures].[ROAS]) END"
+folder: Performance Metrics
+format: '#,##0.00"x"'

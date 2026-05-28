@@ -1,0 +1,20 @@
+unique_name: DIM_CREATIVE
+object_type: dataset
+label: DIM_CREATIVE
+connection_id: marketing_warehouse
+table: DIM_CREATIVE
+columns:
+- name: CREATIVE_ID
+  data_type: long
+- name: CAMPAIGN_ID
+  data_type: long
+- name: CREATIVE_NAME
+  data_type: string
+- name: CREATIVE_TYPE
+  data_type: string
+- name: LAUNCH_DATE
+  data_type: date
+- name: RETIRED_DATE
+  data_type: date
+- name: ASSET_FORMAT
+  data_type: string
