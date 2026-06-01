@@ -1,6 +1,6 @@
 unique_name: marketing_warehouse
 object_type: connection
 label: Marketing Warehouse
-as_connection: Snowflake
-database: MARKETING
-schema: PUBLIC
+as_connection: Snowflake Partner
+database: SE_DEMO_LIBRARY
+schema: MARKETING_ROAS_NLQ
